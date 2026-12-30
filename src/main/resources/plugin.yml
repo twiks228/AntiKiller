@@ -1,0 +1,16 @@
+name: AntiKiller
+version: 0.8.0
+authors: [twiks228]
+main: dev.antikiller.AntiKiller
+api-version: '1.21.4'
+depend: [packetevents]
+commands:
+  antikiller:
+    aliases: [ak]
+    description: Staff review dashboard / Проверка сигналов
+    usage: /ak [menu|alerts|status|info|logs|reload]
+permissions:
+  antikiller.staff: {default: op}
+  antikiller.reload: {default: op}
+  antikiller.bypass: {default: false}
+

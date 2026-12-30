@@ -1,0 +1,29 @@
+# auto | en | ru
+language: auto
+high-ping-ms: 250
+alert-delay-seconds: 5
+log: true
+disabled-worlds: []
+# откат при speed/fly/boatfly; включать после тестов
+setback: false
+log-keep-days: 14
+# Только наблюдение: наказаний нет.
+# alert-vl: с какого уровня сообщать; decay: сколько VL убывает в секунду
+checks:
+  reach:       {enabled: true, alert-vl: 2, decay: 0.05, margin: 0.4}
+  walls:       {enabled: true, alert-vl: 3, decay: 0.1}
+  angle:       {enabled: true, alert-vl: 3, decay: 0.1, degrees: 60}
+  killaura:    {enabled: true, alert-vl: 4, decay: 0.1}
+  autoclicker: {enabled: true, alert-vl: 3, decay: 0.1, max-cps: 20, min-deviation-ms: 8}
+  speed:       {enabled: true, alert-vl: 3, decay: 0.1, tolerance: 0.03, buffer: 0.4}
+  fly:         {enabled: true, alert-vl: 3, decay: 0.1, tolerance: 0.03, buffer: 0.3}
+  nofall:      {enabled: true, alert-vl: 3, decay: 0.1}
+  velocity:    {enabled: true, alert-vl: 3, decay: 0.05, min-ratio: 0.5}
+  timer:       {enabled: true, alert-vl: 2, decay: 0.05, max-balance-ms: 250}
+  badpackets:  {enabled: true, alert-vl: 1, decay: 0.01}
+  scaffold:    {enabled: true, alert-vl: 3, decay: 0.1, degrees: 75}
+  fastbreak:   {enabled: true, alert-vl: 3, decay: 0.1}
+  fastplace:   {enabled: true, alert-vl: 2, decay: 0.1, per-second: 14}
+  nuker:       {enabled: true, alert-vl: 2, decay: 0.1, per-second: 10}
+  boatfly:     {enabled: true, alert-vl: 2, decay: 0.1}
+  terrain:     {enabled: true, alert-vl: 3, decay: 0.1, max-water: 0.45}
