@@ -1,19 +1,22 @@
 name: Release
 on:
   push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
     tags: ['v0.8.0']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   publish:
-    if: github.ref == 'refs/tags/v0.8.0'
+    if: github.ref == 'refs/tags/v0.8.0' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/v0.8.0
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -26,6 +29,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if gh release view v0.8.0 >/dev/null 2>&1; then exit 0; fi
           cd target
           sha256sum AntiKiller-0.8.0.jar > SHA256SUMS.txt
           gh release create v0.8.0 AntiKiller-0.8.0.jar SHA256SUMS.txt --verify-tag --title "AntiKiller 0.8.0" --notes-file ../RELEASE.md
+
